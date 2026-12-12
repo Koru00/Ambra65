@@ -1,0 +1,105 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Projects\\04-Emulators-and-Consoles\\Ambra65\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{917AB854-9906-49D1-B4D1-C505A97E01D6}|Core\\Core.csproj|c:\\projects\\04-emulators-and-consoles\\ambra65\\core\\devices\\audiodevice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{917AB854-9906-49D1-B4D1-C505A97E01D6}|Core\\Core.csproj|solutionrelative:core\\devices\\audiodevice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{917AB854-9906-49D1-B4D1-C505A97E01D6}|Core\\Core.csproj|c:\\projects\\04-emulators-and-consoles\\ambra65\\core\\bus\\systembus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{917AB854-9906-49D1-B4D1-C505A97E01D6}|Core\\Core.csproj|solutionrelative:core\\bus\\systembus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{917AB854-9906-49D1-B4D1-C505A97E01D6}|Core\\Core.csproj|c:\\projects\\04-emulators-and-consoles\\ambra65\\core\\bus\\memorymap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{917AB854-9906-49D1-B4D1-C505A97E01D6}|Core\\Core.csproj|solutionrelative:core\\bus\\memorymap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{917AB854-9906-49D1-B4D1-C505A97E01D6}|Core\\Core.csproj|c:\\projects\\04-emulators-and-consoles\\ambra65\\core\\bus\\ibus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{917AB854-9906-49D1-B4D1-C505A97E01D6}|Core\\Core.csproj|solutionrelative:core\\bus\\ibus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{917AB854-9906-49D1-B4D1-C505A97E01D6}|Core\\Core.csproj|c:\\projects\\04-emulators-and-consoles\\ambra65\\core\\devices\\keyboarddevice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{917AB854-9906-49D1-B4D1-C505A97E01D6}|Core\\Core.csproj|solutionrelative:core\\devices\\keyboarddevice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SystemBus.cs",
+              "DocumentMoniker": "C:\\Projects\\04-Emulators-and-Consoles\\Ambra65\\Core\\Bus\\SystemBus.cs",
+              "RelativeDocumentMoniker": "Core\\Bus\\SystemBus.cs",
+              "ToolTip": "C:\\Projects\\04-Emulators-and-Consoles\\Ambra65\\Core\\Bus\\SystemBus.cs",
+              "RelativeToolTip": "Core\\Bus\\SystemBus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T16:21:38.398Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AudioDevice.cs",
+              "DocumentMoniker": "C:\\Projects\\04-Emulators-and-Consoles\\Ambra65\\Core\\Devices\\AudioDevice.cs",
+              "RelativeDocumentMoniker": "Core\\Devices\\AudioDevice.cs",
+              "ToolTip": "C:\\Projects\\04-Emulators-and-Consoles\\Ambra65\\Core\\Devices\\AudioDevice.cs",
+              "RelativeToolTip": "Core\\Devices\\AudioDevice.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T16:16:49.938Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "KeyboardDevice.cs",
+              "DocumentMoniker": "C:\\Projects\\04-Emulators-and-Consoles\\Ambra65\\Core\\Devices\\KeyboardDevice.cs",
+              "RelativeDocumentMoniker": "Core\\Devices\\KeyboardDevice.cs",
+              "ToolTip": "C:\\Projects\\04-Emulators-and-Consoles\\Ambra65\\Core\\Devices\\KeyboardDevice.cs",
+              "RelativeToolTip": "Core\\Devices\\KeyboardDevice.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAUwBIAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T16:10:10.343Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IBus.cs",
+              "DocumentMoniker": "C:\\Projects\\04-Emulators-and-Consoles\\Ambra65\\Core\\Bus\\IBus.cs",
+              "RelativeDocumentMoniker": "Core\\Bus\\IBus.cs",
+              "ToolTip": "C:\\Projects\\04-Emulators-and-Consoles\\Ambra65\\Core\\Bus\\IBus.cs",
+              "RelativeToolTip": "Core\\Bus\\IBus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T16:07:50.763Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MemoryMap.cs",
+              "DocumentMoniker": "C:\\Projects\\04-Emulators-and-Consoles\\Ambra65\\Core\\Bus\\MemoryMap.cs",
+              "RelativeDocumentMoniker": "Core\\Bus\\MemoryMap.cs",
+              "ToolTip": "C:\\Projects\\04-Emulators-and-Consoles\\Ambra65\\Core\\Bus\\MemoryMap.cs",
+              "RelativeToolTip": "Core\\Bus\\MemoryMap.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-11T15:58:35.396Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
