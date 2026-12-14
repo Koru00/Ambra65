@@ -56,7 +56,7 @@ public sealed class AmbraMachine {
         int targetCycles = CYCLES_PER_FRAME - _cycleOverShoot;
         int executed = 0;
         while (executed < targetCycles) {
-            executed = _cpu.Step();
+            executed += _cpu.Step();
         }
         
         _cycleOverShoot = executed - targetCycles;

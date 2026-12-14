@@ -58,6 +58,6 @@ public class Test {
         
         Assert.That(_bus.Peek(0xA020), Is.EqualTo(0x00));
         Assert.That(cpu.X, Is.EqualTo(0x20));
-        Assert.That(cpu.Status.HasFlag(CpuFlags.Zero), Is.EqualTo(true));
+        Assert.That(cpu.Flags.HasFlag(CpuFlags.Zero), Is.EqualTo(true));
     }
 }

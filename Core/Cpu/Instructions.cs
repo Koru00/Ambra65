@@ -160,11 +160,11 @@ public sealed partial class Cpu6502 {
     }
 
     private void ExecutePhp() {
-        PushByte((byte)(Status | CpuFlags.Break | CpuFlags.Unused));
+        PushByte((byte)(Flags | CpuFlags.Break | CpuFlags.Unused));
     }
 
     private void ExecutePlp() {
-        Status = (CpuFlags)((PopByte() & ~(byte)(CpuFlags.Break) | (byte)CpuFlags.Unused));
+        Flags = (CpuFlags)((PopByte() & ~(byte)(CpuFlags.Break) | (byte)CpuFlags.Unused));
     }
 
     private void ExecuteClc() {
@@ -198,13 +198,13 @@ public sealed partial class Cpu6502 {
     private void ExecuteBrk() {
         Pc++;
         PushWord(Pc);
-        PushByte((byte)(Status | CpuFlags.Break | CpuFlags.Unused));
+        PushByte((byte)(Flags | CpuFlags.Break | CpuFlags.Unused));
         SetFlag(CpuFlags.InterruptDisable, true);
         Pc = _bus.ReadWord(MemoryMap.IrqVector);
     }
 
     private void ExecuteRti() {
-        Status = (CpuFlags)((PopByte() & ~(byte)CpuFlags.Break) | (byte)CpuFlags.Unused);
+        Flags = (CpuFlags)((PopByte() & ~(byte)CpuFlags.Break) | (byte)CpuFlags.Unused);
         Pc = PopWord();
     }
 

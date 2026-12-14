@@ -10,7 +10,7 @@ public sealed partial class Cpu6502 {
     public byte Y { get; private set; }
     public byte Sp { get; private set; }
     public ushort Pc { get; private set; }
-    public CpuFlags Status { get; private set; }
+    public CpuFlags Flags { get; private set; }
     public ulong TotalCycles { get; private set; }
     
     public Cpu6502(IBus bus) {
@@ -24,12 +24,12 @@ public sealed partial class Cpu6502 {
         Y = 0;
         Sp = 0xFD;
         Pc = _bus.ReadWord(MemoryMap.ResetVector);
-        Status = CpuFlags.InterruptDisable | CpuFlags.Unused;
+        Flags = CpuFlags.InterruptDisable | CpuFlags.Unused;
         TotalCycles = 0;
     }
 
     public CpuState GetState() {
-        return new CpuState(A, X, Y, Sp, Pc, Status, TotalCycles);
+        return new CpuState(A, X, Y, Sp, Pc, Flags, TotalCycles);
     }
 
     public int TriggerNmi() {
@@ -46,7 +46,7 @@ public sealed partial class Cpu6502 {
     
     private int ServiceInterrupt(ushort vectorAddress) {
         PushWord(Pc);
-        PushByte((byte)((Status & ~CpuFlags.Break) | CpuFlags.Unused));
+        PushByte((byte)((Flags & ~CpuFlags.Break) | CpuFlags.Unused));
         SetFlag(CpuFlags.InterruptDisable, true);
         Pc = _bus.ReadWord(vectorAddress);
         TotalCycles += 7;
@@ -85,15 +85,15 @@ public sealed partial class Cpu6502 {
     }
 
     private bool GetFlag(CpuFlags flag) {
-        return (Status & flag) != 0;
+        return (Flags & flag) != 0;
     }
     
     private void SetFlag(CpuFlags flag, bool condition) {
         if (condition) {
-            Status |= flag;
+            Flags |= flag;
         }
         else {
-            Status &= ~flag;
+            Flags &= ~flag;
         }
     }
 

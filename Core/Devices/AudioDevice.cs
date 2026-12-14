@@ -14,12 +14,13 @@ namespace Core.Devices
 
         public float GetFrequencyHz()
         {
+            Console.WriteLine($"Reg: {FrequencyRegister}, Freq: {FrequencyRegister} Hz");
             if (IsMuted)
             {
                 return 0f;
             }
 
-            return (FrequencyRegister - 1) / (255 - 1) * (MaxFrequencyHz - MinFrequencyHz) + MinFrequencyHz;
+            return MinFrequencyHz + (FrequencyRegister / 255f) * (MaxFrequencyHz - MinFrequencyHz);
         }
 
         public void Reset()

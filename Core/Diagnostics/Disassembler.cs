@@ -60,6 +60,14 @@ public static class Disassembler {
     }
 
     public static List<DisassembledInstruction> DisassembleRange(IBus bus, ushort startAddress, int count) {
-        throw new NotImplementedException("DisassembleRange() not implemented yet.");
+        List<DisassembledInstruction> instructions = new List<DisassembledInstruction>(count);
+        ushort address = startAddress;
+        for (int i = 0; i < count; i++) {
+            DisassembledInstruction instruction = DisassembleAt(bus, address);
+            instructions.Insert(i, instruction);
+            address = instruction.NextAddress;
+        }
+        
+        return instructions;
     }
 }

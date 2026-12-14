@@ -1,11 +1,11 @@
 ﻿namespace Core.Devices;
 
 public static class MonochromeVideoDecoder {
-    const int SCREEN_WIDTH = 256;
-    const int SCREEN_HEIGHT = 192;
-    const int BYTES_PER_ROW = SCREEN_WIDTH / 8;
-    const int VRAM_LENGHT = SCREEN_WIDTH * BYTES_PER_ROW;
-    const int PIXEL_COUNT = SCREEN_WIDTH * SCREEN_HEIGHT;
+    public const int SCREEN_WIDTH = 256;
+    public const int SCREEN_HEIGHT = 192;
+    public const int BYTES_PER_ROW = SCREEN_WIDTH / 8;
+    public const int VRAM_LENGHT = SCREEN_HEIGHT * BYTES_PER_ROW;
+    public const int PIXEL_COUNT = SCREEN_WIDTH * SCREEN_HEIGHT;
 
     public const uint AMBER_OFF = 0xFF050D12;
     public const uint AMBER_ON = 0xFF00B0FF;

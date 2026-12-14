@@ -55,7 +55,7 @@ namespace Core.Bus
             MemoryMap.FrameTickRegister => FrameTick,
             MemoryMap.RngRegister => 0,
             MemoryMap.BeepFreqRegister => _audio.FrequencyRegister,
-            > MemoryMap.RomStart => _rom[address - MemoryMap.MmioStart],
+            >= MemoryMap.RomStart => _rom[address - MemoryMap.RomStart],
             _ => 0x00
         };
 
