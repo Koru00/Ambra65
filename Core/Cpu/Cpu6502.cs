@@ -80,7 +80,7 @@ public sealed partial class Cpu6502 {
 
     private ushort PopWord() {
         ushort low = PopByte();
-        ushort high = PopWord();
+        ushort high = PopByte();
         return (ushort)(high << 8 | low);
     }
 
