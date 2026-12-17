@@ -15,9 +15,9 @@ public sealed partial class Cpu6502 {
         table[0xA5] = new OpcodeMetadata("LDA", AddressingMode.ZeroPage, 2, 3, false);
         table[0xB5] = new OpcodeMetadata("LDA", AddressingMode.ZeroPageX, 2, 4, false);
         table[0xAD] = new OpcodeMetadata("LDA", AddressingMode.Absolute, 3, 4, false);
-        table[0xBD] = new OpcodeMetadata("LDA", AddressingMode.AbsoluteX, 3, 4, true);
+        table[0xBD] = new OpcodeMetadata("LDA", AddressingMode.AbsoluteX, 4, 4, true);
         table[0xB9] = new OpcodeMetadata("LDA", AddressingMode.AbsoluteY, 3, 4, true);
-        table[0xA1] = new OpcodeMetadata("LDA", AddressingMode.IndexedIndirectX, 2, 6, false);
+        table[0xA1] = new OpcodeMetadata("LDA", AddressingMode.IndexedIndirectX, 6, 2, false);
         table[0xB1] = new OpcodeMetadata("LDA", AddressingMode.IndexedIndirectY, 2, 5, true);
         
         // LDX
@@ -85,11 +85,11 @@ public sealed partial class Cpu6502 {
         table[0x6C] = new OpcodeMetadata("JMP", AddressingMode.Indirect, 3, 5, false);
         
         // JSR/RTS
-        table[0x20] = new OpcodeMetadata("JSR", AddressingMode.Absolute, 3, 6, false);
-        table[0x60] = new OpcodeMetadata("RTS", AddressingMode.Indirect, 1, 6, false);
+        table[0x20] = new OpcodeMetadata("JSR", AddressingMode.Absolute, 6, 3, false);
+        table[0x60] = new OpcodeMetadata("RTS", AddressingMode.Implied, 6, 1, false);
         
         // NOP
-        table[0xEA] = new OpcodeMetadata("NOP", AddressingMode.Immediate, 1, 2, false);
+        table[0xEA] = new OpcodeMetadata("NOP", AddressingMode.Implied, 2, 1, false);
         
         // Transfer
         table[0xAA] = new OpcodeMetadata("TAX", AddressingMode.Implied, 2, 1, false);
@@ -211,11 +211,11 @@ public sealed partial class Cpu6502 {
         table[0x7D] = new OpcodeMetadata("ADC", AddressingMode.AbsoluteX, 3, 4, true);
         table[0x79] = new OpcodeMetadata("ADC", AddressingMode.AbsoluteY, 3, 4, true);
         table[0x61] = new OpcodeMetadata("ADC", AddressingMode.IndexedIndirectX, 2, 6, false);
-        table[0x71] = new OpcodeMetadata("ADC", AddressingMode.IndexedIndirectY, 2, 5, true);
+        table[0x71] = new OpcodeMetadata("ADC", AddressingMode.IndexedIndirectY, 5, 2, true);
         
         // SBC
         table[0xE9] = new OpcodeMetadata("SBC", AddressingMode.Immediate, 2, 2, false);
-        table[0xE5] = new OpcodeMetadata("SBC", AddressingMode.ZeroPage, 2, 3, false);
+        table[0xE5] = new OpcodeMetadata("SBC", AddressingMode.ZeroPage, 3, 2, false);
         table[0xF5] = new OpcodeMetadata("SBC", AddressingMode.ZeroPageX, 2, 4, false);
         table[0xED] = new OpcodeMetadata("SBC", AddressingMode.Absolute, 3, 4, false);
         table[0xFD] = new OpcodeMetadata("SBC", AddressingMode.AbsoluteX, 3, 4, true);
@@ -338,22 +338,22 @@ public sealed partial class Cpu6502 {
                 ExecuteSed();
                 break;
             case 0x90:
-                ExecuteBcc(address, pageCrossed);
+                cycles = ExecuteBcc(address, pageCrossed);
                 break;
             case 0xB0:
-                ExecuteBcs(address, pageCrossed);
+                cycles = ExecuteBcs(address, pageCrossed);
                 break;
             case 0x10:
-                ExecuteBpl(address, pageCrossed);
+                cycles = ExecuteBpl(address, pageCrossed);
                 break;
             case 0x30:
-                ExecuteBmi(address, pageCrossed);
+                cycles = ExecuteBmi(address, pageCrossed);
                 break;
             case 0x50:
-                ExecuteBvc(address, pageCrossed);
+                cycles = ExecuteBvc(address, pageCrossed);
                 break;
             case 0x70:
-                ExecuteBvs(address, pageCrossed);
+                cycles = ExecuteBvs(address, pageCrossed);
                 break;
             case 0x00:
                 ExecuteBrk();
@@ -388,7 +388,7 @@ public sealed partial class Cpu6502 {
             case 0x4A:
                 ExecuteLsr(AddressingMode.Accumulator, address);
                 break;
-            case 0x46 or 0x56 or 0x4E or 0xE5:
+            case 0x46 or 0x56 or 0x4E or 0x5E:
                 ExecuteLsr(0, address);
                 break;
             case 0x2A:
@@ -403,7 +403,7 @@ public sealed partial class Cpu6502 {
             case 0x66 or 0x76 or 0x6E or 0x7E:
                 ExecuteRor(0, address);
                 break;
-            case 0x69 or 0x65 or 0x75 or 0x6D or 0x7D or 0x79 or 0x61 or 071:
+            case 0x69 or 0x65 or 0x75 or 0x6D or 0x7D or 0x79 or 0x61 or 0x71:
                 ExecuteAdc(address);
                 break;
             case 0xE9 or 0xE5 or 0xF5 or 0xED or 0xFD or 0xF9 or 0xE1 or 0xF1:

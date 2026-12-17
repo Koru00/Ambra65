@@ -24,7 +24,7 @@ public static class DesktopProgram {
         
         CrtDisplay display = new CrtDisplay();
         KeyboardMapper keyboard = new KeyboardMapper();
-        BeepSynthesizer beep = new BeepSynthesizer();
+        using BeepSynthesizer beep = new();
         DebugOverlay debug = new DebugOverlay();
         
         Raylib.SetTargetFPS(60);

@@ -3,11 +3,16 @@
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003ARaylib_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003FUsers_003FKoru_003FAppData_003FRoaming_003FJetBrains_003FRider2026_002E1_003Fresharper_002Dhost_003FDecompilerCache_003Fdecompiler_003Fce3d53c99d7142828faf9f972236eb6621600_003F15_003Fa2bd51c6_003FRaylib_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003ARuntimeFieldHandle_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003FUsers_003FKoru_003FAppData_003FRoaming_003FJetBrains_003FRider2026_002E1_003Fresharper_002Dhost_003FDecompilerCache_003Fdecompiler_003F480ffee5ddc34c8aaf481886e23d4ea31173728_003F05_003Fb618e4ee_003FRuntimeFieldHandle_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AUtf8Buffer_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003FUsers_003FKoru_003FAppData_003FRoaming_003FJetBrains_003FRider2026_002E1_003Fresharper_002Dhost_003FSourcesCache_003F68fe9fd5027332b584a17ba3745cabcc6c68cc4c792128523a1c838a673e6a_003FUtf8Buffer_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=58c56b00_002Df81e_002D48fd_002Da74f_002Dc8e84271fcf4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Continuous Testing" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=90e5cf67_002D1562_002D4180_002D8ca0_002Dd8e38d5b2c85/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="RamAndVram" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;NUnit3x::9CF47860-2CEA-F379-09D8-9AEF27965D12::net11.0::Tests.Test.RamAndVram&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;NUnit3x::9CF47860-2CEA-F379-09D8-9AEF27965D12::net11.0::Tests.Test.RomProtection&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;NUnit3x::9CF47860-2CEA-F379-09D8-9AEF27965D12::net11.0::Tests.Test.SideEffectsVsPeekOnKeyboard&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;NUnit3x::9CF47860-2CEA-F379-09D8-9AEF27965D12::net11.0::Tests.Test.Cpu&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;NUnit3x::9CF47860-2CEA-F379-09D8-9AEF27965D12::net11.0::Tests.InstructionTests.Instructions&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;NUnit3x::9CF47860-2CEA-F379-09D8-9AEF27965D12::net11.0::Tests.CpuBehaviorTests&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

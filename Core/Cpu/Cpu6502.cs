@@ -4,6 +4,7 @@ namespace Core.Cpu;
 
 public sealed partial class Cpu6502 {
     private readonly IBus _bus;
+    private readonly ushort _resetVector;
 
     public byte A { get; private set; }
     public byte X { get; private set; }
@@ -12,10 +13,17 @@ public sealed partial class Cpu6502 {
     public ushort Pc { get; private set; }
     public CpuFlags Flags { get; private set; }
     public ulong TotalCycles { get; private set; }
-    
+
     public Cpu6502(IBus bus) {
         ArgumentNullException.ThrowIfNull(bus);
         _bus = bus;
+        _resetVector = MemoryMap.ResetVector;
+    }
+
+    public Cpu6502(IBus bus, ushort resetVector) {
+        ArgumentNullException.ThrowIfNull(bus);
+        _bus = bus;
+        _resetVector = resetVector;
     }
     
     public void Reset() {
@@ -23,7 +31,7 @@ public sealed partial class Cpu6502 {
         X = 0;
         Y = 0;
         Sp = 0xFD;
-        Pc = _bus.ReadWord(MemoryMap.ResetVector);
+        Pc = _bus.ReadWord(_resetVector);
         Flags = CpuFlags.InterruptDisable | CpuFlags.Unused;
         TotalCycles = 0;
     }

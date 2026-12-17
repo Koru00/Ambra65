@@ -157,6 +157,7 @@ public sealed partial class Cpu6502 {
 
     private void ExecutePla() {
         A = PopByte();
+        UpdateZeroAndNegativeFlags(A);
     }
 
     private void ExecutePhp() {
@@ -244,13 +245,14 @@ public sealed partial class Cpu6502 {
 
     private void ExecuteAsl(AddressingMode mode, ushort address) {
         if (mode == AddressingMode.Accumulator) {
+            SetFlag(CpuFlags.Carry, (A & 0x80) != 0);
             A = (byte)(A << 1);
-            SetFlag(CpuFlags.Carry, (A & 0x80) !=0);
             UpdateZeroAndNegativeFlags(A);
         }
         else {
-            byte result = (byte)(_bus.Read(address) << 1);
-            SetFlag(CpuFlags.Carry, (result & 0x80) != 0);
+            byte value = _bus.Read(address);
+            SetFlag(CpuFlags.Carry, (value & 0x80) != 0);
+            byte result = (byte)(value << 1);
             _bus.Write(address, result);
             UpdateZeroAndNegativeFlags(result);
         }
@@ -259,12 +261,12 @@ public sealed partial class Cpu6502 {
     private void ExecuteLsr(AddressingMode mode, ushort address) {
         if (mode == AddressingMode.Accumulator) {
             SetFlag(CpuFlags.Carry, (A & 0x01) !=0);
-            A = (byte)(A << 1);
+            A = (byte)(A >> 1);
             UpdateZeroAndNegativeFlags(A);
         } else {
             byte val = _bus.Read(address);
             SetFlag(CpuFlags.Carry, (val & 0x01) != 0);
-            byte result = (byte)(val << 1);
+            byte result = (byte)(val >> 1);
             _bus.Write(address, result);
             UpdateZeroAndNegativeFlags(result);
         }
@@ -289,7 +291,7 @@ public sealed partial class Cpu6502 {
         byte oldCarry = GetFlag(CpuFlags.Carry) ? (byte)0x80 : (byte)0;
         if (mode == AddressingMode.Accumulator) {
             SetFlag(CpuFlags.Carry, (A & 0x01) !=0);
-            A = (byte)((A << 1) | oldCarry);
+            A = (byte)((A >> 1) | oldCarry);
             UpdateZeroAndNegativeFlags(A);
         } else {
             byte val = _bus.Read(address);
@@ -323,19 +325,19 @@ public sealed partial class Cpu6502 {
         
         int binaryDiff = A - operand - (1 - carryIn);
         SetFlag(CpuFlags.Overflow, ((A ^ binaryDiff) & (A ^ operand) & 0x80) != 0);
-        SetFlag(CpuFlags.Zero, (binaryDiff & 0xFF) != 0);
+        SetFlag(CpuFlags.Zero, (binaryDiff & 0xFF) == 0);
         SetFlag(CpuFlags.Negative, (binaryDiff & 0x80) != 0);
         
-        int low = (A ^ 0x0F) - (operand & 0x0F) - (1 - carryIn);
+        int low = (A & 0x0F) - (operand & 0x0F) - (1 - carryIn);
         int borrow = 0;
         if (low < 0) {
-            low += 0x0A;
+            low -= 6;
             borrow = 1;
         }
         
         int high = (A >> 4) - (operand >> 4) - borrow;
         if (high < 0) {
-            high += 0x0A;
+            high -= 6;
             SetFlag(CpuFlags.Carry, false);
         }
         else {

@@ -1,5 +1,4 @@
-﻿using System.IO.Pipes;
-using Raylib_cs;
+﻿using Raylib_cs;
 
 namespace Desktop.Audio;
 
@@ -11,7 +10,7 @@ public sealed class BeepSynthesizer : IDisposable {
     private const int SAMPLE_BIT_SIZE = 16;
     private const int CHANNELS = 1;
     private const int BUFFER_SIZE = 1024;
-    private const short AMPLITUDE = 4000;
+    private const short AMPLITUDE = 12000;
     
     private readonly short[] _buffer = new short[BUFFER_SIZE];
     private AudioStream _stream;
@@ -20,8 +19,19 @@ public sealed class BeepSynthesizer : IDisposable {
 
     public void Initialize() {
         Raylib.InitAudioDevice();
+        if (!Raylib.IsAudioDeviceReady()) {
+            throw new InvalidOperationException("Raylib could not initialize an audio device.");
+        }
+
         Raylib.SetAudioStreamBufferSizeDefault(BUFFER_SIZE);
-        _stream = Raylib.LoadAudioStream(SAMPLE_RATE, SAMPLE_BIT_SIZE, CHANNELS);
+        AudioStream stream = Raylib.LoadAudioStream(SAMPLE_RATE, SAMPLE_BIT_SIZE, CHANNELS);
+        if (!Raylib.IsAudioStreamValid(stream)) {
+            Raylib.CloseAudioDevice();
+            throw new InvalidOperationException("Raylib could not create the audio stream.");
+        }
+
+        _stream = stream;
+        Raylib.SetAudioStreamVolume(_stream, 1.0f);
         Raylib.PlayAudioStream(_stream);
         _isInitialized = true;
     }
@@ -55,7 +65,7 @@ public sealed class BeepSynthesizer : IDisposable {
         for (int i = 0; i < _buffer.Length; i++) {
             _buffer[i] = _phase < 0.5f ? AMPLITUDE : (short)-AMPLITUDE;
             _phase += phaseIncrement;
-            if (_phase > 1.0f) {
+            if (_phase >= 1.0f) {
                 _phase -= 1.0f;
             }
         }

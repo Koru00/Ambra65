@@ -39,9 +39,26 @@ public class Test {
     }
 
     [Test]
+    public void AudioWritesUseTheBeepFrequencyRegister() {
+        _bus.FrameTick = 7;
+
+        _bus.Write(MemoryMap.FrameTickRegister, 123);
+        Assert.That(_bus.FrameTick, Is.EqualTo(7));
+        Assert.That(_audio.FrequencyRegister, Is.Zero);
+
+        _bus.Write(MemoryMap.BeepFreqRegister, 123);
+        Assert.That(_bus.Read(MemoryMap.BeepFreqRegister), Is.EqualTo(123));
+        Assert.That(_audio.FrequencyRegister, Is.EqualTo(123));
+    }
+
+    [Test]
     public void Cpu() {
         byte[] rom = {0xA2, 0, 0xA9, 0xAA, 0x9D, 0, 0xA0, 0xE8, 0xE0, 0x20, 0xD0, 0xF8, 0xEA};
-        _bus.LoadRom(rom.AsSpan());
+        byte[] romImage = new byte[MemoryMap.RomSize];
+        rom.CopyTo(romImage, 0);
+        romImage[MemoryMap.ResetVector - MemoryMap.RomStart] = 0x00;
+        romImage[MemoryMap.ResetVector - MemoryMap.RomStart + 1] = (byte)(MemoryMap.RomStart >> 8);
+        _bus.LoadRom(romImage);
         Cpu6502 cpu = new Cpu6502(_bus);
         cpu.Reset();
         for (int i = 0; i < 500; i++) {

@@ -51,7 +51,7 @@ public partial class Cpu6502 {
             }
             case AddressingMode.IndexedIndirectX:
             {
-                byte zpPtr = (byte)(FetchWord() + X);
+                byte zpPtr = (byte)(FetchByte() + X);
                 return (ReadZeroPageWord(zpPtr), false);
             }
             case AddressingMode.IndexedIndirectY:

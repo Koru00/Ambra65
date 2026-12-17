@@ -64,7 +64,7 @@ namespace Core.Bus
                 case < MemoryMap.MmioStart:
                     _ram[address] = value;
                     break;
-                case MemoryMap.FrameTickRegister:
+                case MemoryMap.BeepFreqRegister:
                     _audio.FrequencyRegister = value;
                     break;
             }

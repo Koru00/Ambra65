@@ -1,7 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace Core.Devices
 {
     public sealed class AudioDevice
@@ -14,7 +10,6 @@ namespace Core.Devices
 
         public float GetFrequencyHz()
         {
-            Console.WriteLine($"Reg: {FrequencyRegister}, Freq: {FrequencyRegister} Hz");
             if (IsMuted)
             {
                 return 0f;
