@@ -12,6 +12,7 @@ public sealed class AmbraMachine {
     
     private KeyboardDevice _keyboard;
     private AudioDevice _audio;
+    private SerialPort _serialPort;
     private SystemBus _bus;
     private Cpu6502 _cpu;
     private int _cycleOverShoot;
@@ -19,7 +20,8 @@ public sealed class AmbraMachine {
     public AmbraMachine(int? rngSeed = null) {
         _keyboard = new KeyboardDevice();
         _audio = new AudioDevice();
-        _bus = new SystemBus(_keyboard, _audio, rngSeed);
+        _serialPort = new SerialPort();
+        _bus = new SystemBus(_keyboard, _audio, _serialPort, rngSeed);
         _cpu = new Cpu6502(_bus);
         _cpu.Reset();
     }
@@ -91,5 +93,19 @@ public sealed class AmbraMachine {
     public MachineSnapshot GetSnapshot() {
         return new MachineSnapshot(_cpu.GetState(), FrameCount, _audio.FrequencyRegister, _audio.GetFrequencyHz(),
             _keyboard.HasPendingKey(), IsPaused);
+    }
+
+    public void AddSerialPortListener(Action<byte> handler) {
+        ArgumentNullException.ThrowIfNull(handler);
+        _serialPort.ByteTransmitted += handler;
+    }
+    
+    public void RemoveSerialPortListener(Action<byte> handler) {
+        ArgumentNullException.ThrowIfNull(handler);
+        _serialPort.ByteTransmitted -= handler;
+    }
+
+    public void SendDataToSerialPort(ReadOnlySpan<byte> data) {
+        _serialPort.EnqueueRx(data);
     }
 }

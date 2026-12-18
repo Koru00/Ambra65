@@ -9,7 +9,8 @@ public class InstructionTests {
     public void Instructions() {
         KeyboardDevice device = new KeyboardDevice();
         AudioDevice audio = new AudioDevice();
-        SystemBus bus = new SystemBus(device, audio);
+        SerialPort serialPort = new SerialPort();
+        SystemBus bus = new SystemBus(device, audio, serialPort);
         Cpu6502 cpu6502 = new Cpu6502(bus);
 
         byte[] program = [0xA9, 0x02, 0x6D, 0x05, 0xE0, 0x02];

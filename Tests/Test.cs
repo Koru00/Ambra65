@@ -7,11 +7,12 @@ namespace Tests;
 public class Test {
     private KeyboardDevice _keyboard = new();
     private AudioDevice _audio = new();
+    private SerialPort _serialPort = new();
     private SystemBus _bus;
     
     [SetUp]
     public void Setup() {
-        _bus = new SystemBus(_keyboard, _audio);
+        _bus = new SystemBus(_keyboard, _audio,  _serialPort);
     }
 
     [Test]

@@ -1,4 +1,6 @@
-﻿using System.Numerics;
+﻿using System.Net.Mime;
+using System.Numerics;
+using System.Text;
 using Core.Devices;
 using Core.Machine;
 using Desktop.Audio;
@@ -13,14 +15,26 @@ public static class DesktopProgram {
     public static void Main(string[] Args) {
         AmbraMachine machine = new AmbraMachine();
         if (Args.Length == 1) {
+            if (!File.Exists(Args[0])) {
+                Console.WriteLine("Specified file not found: " + Args[0]);
+            }
+            
             machine.LoadRom(File.ReadAllBytes(Args[0]));
         }
         else {
             machine.LoadRom(DemoRomBuilder.BuildWelcomeRom());
         }
-        
+
         // Need to be called after loading the rom otherwise the PC will be in the wrong place
         machine.Reset();
+
+        Action<byte> onByte = static b => {
+            if (b != 0) {
+                Console.Write((char)b);
+            }
+        };
+
+        machine.AddSerialPortListener(onByte);
         
         CrtDisplay display = new CrtDisplay();
         KeyboardMapper keyboard = new KeyboardMapper();
@@ -30,8 +44,10 @@ public static class DesktopProgram {
         Raylib.SetTargetFPS(60);
         Raylib.InitWindow(EmulatorConfig.DISPLAY_WIDTH, EmulatorConfig.DISPLAY_HEIGHT, "AMBRA 65");
         display.Initialize();
+        Raylib.SetExitKey(KeyboardKey.Null);
         
-        Shader crtShader = Raylib.LoadShader(null, "C:\\Projects\\04-Emulators-and-Consoles\\Ambra65\\Desktop\\bin\\Debug\\net10.0\\Shaders\\crt.fs");
+        
+        Shader crtShader = Raylib.LoadShader(null, AppDomain.CurrentDomain.BaseDirectory + "Shaders\\crt.fs");
         int timeLoc = Raylib.GetShaderLocation(crtShader, "uTime");
         int resLoc = Raylib.GetShaderLocation(crtShader, "uResolution");
         Vector2 resolution = new(EmulatorConfig.DISPLAY_WIDTH, EmulatorConfig.DISPLAY_HEIGHT);
@@ -60,6 +76,9 @@ public static class DesktopProgram {
             if (showDebugPanel) {
                 debug.Draw(machine, 0, 0, EmulatorConfig.DEBUG_PANEL_WIDTH, EmulatorConfig.DISPLAY_HEIGHT);
             }
+            
+            // Read the serial port and write to the console
+            
             
             Raylib.EndDrawing();
         }

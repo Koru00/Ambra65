@@ -25,6 +25,8 @@ namespace Core.Bus
         public const ushort FrameTickRegister = 0xD002;
         public const ushort RngRegister = 0xD003;
         public const ushort BeepFreqRegister = 0xD004;
+        public const ushort SerialData = 0xD005;
+        public const ushort SerialStatus = 0xD006;
         
         // 6502 Vectors
         public const ushort NmiVector = 0xFFFA;

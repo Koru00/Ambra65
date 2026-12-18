@@ -2,17 +2,19 @@
 using System.Collections.Generic;
 using System.Text;
 using Core.Devices;
+using Microsoft.VisualBasic;
 
 namespace Core.Bus
 {
-    public sealed class SystemBus(KeyboardDevice keyword, AudioDevice audio, int? rngSeed = null)
+    public sealed class SystemBus(KeyboardDevice keyword, AudioDevice audio, SerialPort serialPort, int? rngSeed = null)
         : IBus {
         private readonly byte[] _ram = new byte[MemoryMap.RamSize];
         private readonly byte[] _rom = new byte[MemoryMap.RomSize];
         private readonly KeyboardDevice _keyword = keyword;
         private readonly AudioDevice _audio = audio;
+        private readonly SerialPort _serialPort = serialPort;
         private readonly Random _rng = rngSeed.HasValue ? new Random(rngSeed.Value) : new Random();
-
+        
         public byte FrameTick { get; set; }
         public ReadOnlySpan<byte> VramSpan => _ram.AsSpan(MemoryMap.VramStart, MemoryMap.VramSize);
 
@@ -37,6 +39,8 @@ namespace Core.Bus
             MemoryMap.FrameTickRegister => FrameTick,
             MemoryMap.RngRegister => (byte)_rng.Next(256),
             MemoryMap.BeepFreqRegister => _audio.FrequencyRegister,
+            MemoryMap.SerialData => _serialPort.ReadRx(),
+            MemoryMap.SerialStatus => (byte) _serialPort.Status,
             >= MemoryMap.RomStart => _rom[address - MemoryMap.RomStart],
             _ => 0x00
         };
@@ -55,6 +59,8 @@ namespace Core.Bus
             MemoryMap.FrameTickRegister => FrameTick,
             MemoryMap.RngRegister => 0,
             MemoryMap.BeepFreqRegister => _audio.FrequencyRegister,
+            MemoryMap.SerialData => 0,
+            MemoryMap.SerialStatus => (byte) _serialPort.Status,
             >= MemoryMap.RomStart => _rom[address - MemoryMap.RomStart],
             _ => 0x00
         };
@@ -66,6 +72,9 @@ namespace Core.Bus
                     break;
                 case MemoryMap.BeepFreqRegister:
                     _audio.FrequencyRegister = value;
+                    break;
+                case MemoryMap.SerialData:
+                    _serialPort.WriteTx(value);
                     break;
             }
         }
