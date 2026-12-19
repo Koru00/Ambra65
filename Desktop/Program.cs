@@ -41,10 +41,13 @@ public static class DesktopProgram {
         using BeepSynthesizer beep = new();
         DebugOverlay debug = new DebugOverlay();
         
-        Raylib.SetTargetFPS(60);
+        // Enable config flags for resizable window and vertical synchro
+        Raylib.SetConfigFlags(ConfigFlags.ResizableWindow | ConfigFlags.VSyncHint);
         Raylib.InitWindow(EmulatorConfig.DISPLAY_WIDTH, EmulatorConfig.DISPLAY_HEIGHT, "AMBRA 65");
-        display.Initialize();
+        Raylib.SetTargetFPS(60);
+        Raylib.SetConfigFlags(ConfigFlags.ResizableWindow);
         Raylib.SetExitKey(KeyboardKey.Null);
+        display.Initialize();
         
         
         Shader crtShader = Raylib.LoadShader(null, AppDomain.CurrentDomain.BaseDirectory + "Shaders\\crt.fs");

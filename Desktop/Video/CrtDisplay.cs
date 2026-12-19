@@ -13,7 +13,6 @@ public sealed class CrtDisplay : IDisposable {
     public bool EnableScanLines { get; set; } = false;
     
     private readonly Rectangle _sourceRec = new(0, 0, MonochromeVideoDecoder.SCREEN_WIDTH, -MonochromeVideoDecoder.SCREEN_HEIGHT);
-    private readonly Rectangle _destRec = new(0, 0, EmulatorConfig.DISPLAY_WIDTH, EmulatorConfig.DISPLAY_HEIGHT);
 
     public void Initialize() {
         Image image = Raylib.GenImageColor(256, 192, Color.Black);
@@ -47,7 +46,16 @@ public sealed class CrtDisplay : IDisposable {
     }
 
     public void Draw(int offsetX, int offsetY) {
-        Raylib.DrawTexturePro(_texture, _sourceRec, _destRec, new Vector2(offsetX, offsetY), 0f, Color.White);
+        float scaleX = (float)Raylib.GetScreenWidth() / MonochromeVideoDecoder.SCREEN_WIDTH;
+        float scaleY = (float)Raylib.GetScreenHeight() / MonochromeVideoDecoder.SCREEN_HEIGHT;
+        float scale = (scaleX < scaleY) ? scaleX : scaleY;
+
+        float scaledWidth = MonochromeVideoDecoder.SCREEN_WIDTH * scale;
+        float scaledHeight = MonochromeVideoDecoder.SCREEN_HEIGHT * scale;
+        Rectangle destRec = new(Raylib.GetScreenWidth() / 2.0f, Raylib.GetScreenHeight() / 2.0f, scaledWidth, scaledHeight);
+        
+        
+        Raylib.DrawTexturePro(_texture, _sourceRec, destRec, new Vector2(destRec.Width / 2.0f, destRec.Height / 2.0f), 0f, Color.White);
 
         if (EnableScanLines) {
             throw new NotImplementedException();
